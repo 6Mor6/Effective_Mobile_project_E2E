@@ -4,8 +4,6 @@ from selenium.webdriver.support.ui import WebDriverWait # Класс явног�
 from selenium.webdriver.support import expected_conditions as EC # часто используемые условия
 from webdriver_manager.chrome import ChromeDriverManager # кэширует и актуализирует chrome
 from selenium.webdriver.chrome.service import Service # управление процесом драйверов
-from selenium.common.exceptions import NoSuchElementException # испорт исключений
-import time
 
 
 
@@ -52,7 +50,6 @@ def test_task():
 
         # 5.Переходит в корзину.
         driver.find_element(By.XPATH, '//div[@id="shopping_cart_container"]').click()
-        time.sleep(10)
 
         # 6.Проверяет, что товар есть в корзине.
         WebDriverWait(driver, 10).until(EC.text_to_be_present_in_element((By.CLASS_NAME, "inventory_item_name"), "Sauce Labs Backpack"))
@@ -70,7 +67,7 @@ def test_task():
         driver.find_element(By.NAME, 'lastName').send_keys('Doe')
         # Заполнение Zip/postalCod
         driver.find_element(By.NAME, 'postalCode').send_keys('12345')
-        time.sleep(5)
+
 
         # Нажимаем продолжить 
         driver.find_element(By.NAME, 'continue').click()
@@ -79,7 +76,7 @@ def test_task():
         # 9. Проверяем то, что всё в заказе указано верно и завершаем покупку.
         WebDriverWait(driver, 10).until(EC.text_to_be_present_in_element((By.CLASS_NAME, 'title'), 'Checkout: Overview'))
         WebDriverWait(driver, 10).until(EC.text_to_be_present_in_element((By.CLASS_NAME, 'inventory_item_name'), 'Sauce Labs Backpack'))
-        time.sleep(2)
+     
 
         # Нажимаем Finish
         driver.find_element(By.NAME, 'finish').click()
@@ -87,10 +84,9 @@ def test_task():
         # 10. Проверяет, что появилось сообщение об успешной покупке: "Thank you for your order!"
 
         WebDriverWait(driver, 10).until(EC.text_to_be_present_in_element((By.CLASS_NAME, 'complete-header'), 'Thank you for your order!'))
-        time.sleep(10)
 
         # 11. Вернутся на главную страницу https://www.saucedemo.com/.
-        driver.find_element(By.NAME, 'back-to-products').click
+        driver.find_element(By.NAME, 'back-to-products').click()
 
     finally:
         driver.quit()
